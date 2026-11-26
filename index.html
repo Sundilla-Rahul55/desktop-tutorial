@@ -31,6 +31,150 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 
+  <!-- Styles for the "What we shoot" section (self-contained, rs- prefix) -->
+  <style>
+    /* Scrolling ticker */
+    .rs-ticker {
+      overflow: hidden;
+      margin: 0 0 40px;
+      border-block: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(255, 255, 255, .03);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .rs-ticker-track { display: flex; width: max-content; animation: rs-scroll 30s linear infinite; }
+    .rs-ticker:hover .rs-ticker-track { animation-play-state: paused; }
+    .rs-ticker-group { display: flex; flex-shrink: 0; }
+    .rs-ticker-group span {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      padding: 14px 0 14px 28px;
+      font-family: "Bebas Neue", "Inter", sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .08em;
+      white-space: nowrap;
+      color: #fff;
+    }
+    .rs-ticker-group span::after {
+      content: "";
+      width: 9px;
+      height: 16px;
+      background: #FF3038;
+      clip-path: polygon(77% 0, 5% 59%, 45% 56%, 18% 100%, 95% 38%, 55% 41%);
+    }
+    @keyframes rs-scroll { to { transform: translateX(-50%); } }
+
+    /* Occasion tiles */
+    .rs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .rs-grid li:nth-child(even) .rs-tile { --accent: #00E5FF; }
+    .rs-tile {
+      --accent: #FF3038;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+      padding: 26px;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .rs-tile::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent), transparent 65%);
+      opacity: .18;
+      transition: opacity .25s ease;
+    }
+    .rs-tile > * { position: relative; }
+    .rs-tile:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 18px 40px -18px var(--accent); }
+    .rs-tile:hover::before { opacity: .35; }
+    .rs-ico {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      color: var(--accent);
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+    .rs-ico svg {
+      width: 26px;
+      height: 26px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .rs-tile h3 { margin: 4px 0 0; font-size: 1.25rem; font-weight: 700; color: #fff; }
+    .rs-tile p { margin: 0; color: rgba(255, 255, 255, .68); line-height: 1.55; }
+    .rs-link {
+      margin-top: auto;
+      padding-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .rs-link .icon {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform .2s ease;
+    }
+    .rs-link:hover .icon { transform: translateX(5px); }
+
+    /* "Something else?" strip */
+    .rs-more {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      padding: 22px 26px;
+      border-radius: 20px;
+      border: 1px dashed rgba(255, 255, 255, .22);
+      background: rgba(255, 255, 255, .03);
+    }
+    .rs-more strong { display: block; font-size: 1.1rem; color: #fff; }
+    .rs-more span { color: rgba(255, 255, 255, .65); }
+
+    @media (max-width: 900px) { .rs-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) {
+      .rs-grid { grid-template-columns: 1fr; }
+      .rs-more { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rs-ticker-track { animation: none; }
+      .rs-ticker { overflow-x: auto; }
+      .rs-tile, .rs-link .icon { transition: none; }
+    }
+  </style>
+
   <!-- Structured data -->
   <script type="application/ld+json">
   {
@@ -50,9 +194,9 @@
       "itemListElement": [
         { "@type": "Offer", "name": "Quick Shoot", "price": "1499", "priceCurrency": "INR", "itemOffered": { "@type": "Service", "name": "Quick Shoot: 1 hour, 1 edited reel" } },
         { "@type": "Offer", "name": "Half Day", "price": "3999", "priceCurrency": "INR", "itemOffered": { "@type": "Service", "name": "Half Day: 3 hours, 3 edited reels" } },
-        { "@type": "Offer", "name": "Full Event", "price": "6999", "priceCurrency": "INR", "itemOffered": { "@type": "Service", "name": "Full Event: 6 hours, 6 edited reels" } },
-        { "@type": "Offer", "name": "Wedding Day Reels", "price": "14999", "priceCurrency": "INR", "itemOffered": { "@type": "Service", "name": "Wedding Day Reels: full day, 2 creators, 12+ edited reels" } },
-        { "@type": "Offer", "name": "Wedding Silver Package", "price": "299999", "priceCurrency": "INR", "itemOffered": { "@type": "Service", "name": "Wedding Silver Package: photography, decor, DJ, stage, catering, stationery and handmade collections" } },
+        { "@type": "Offer", "name": "Full Event", "price": "7999", "priceCurrency": "INR", "itemOffered": { "@type": "Service", "name": "Full Event: 6 hours, 6 edited reels" } },
+        { "@type": "Offer", "name": "Wedding Day Reels", "price": "14999", "priceCurrency": "INR", "itemOffered": { "@type": "Service", "name": "Wedding Day Reels: full day, 2 creators, 10 edited reels" } },
+        { "@type": "Offer", "name": "Wedding Silver Package", "price": "299999", "priceCurrency": "INR", "itemOffered": { "@type": "Service", "name": "Wedding Silver Package: photography, decor, DJ, stage, stationery and handmade collections" } },
         { "@type": "Offer", "name": "Wedding Gold Package", "price": "449999", "priceCurrency": "INR", "itemOffered": { "@type": "Service", "name": "Wedding Gold Package: the Silver inclusions elevated, plus a grand welcome moment" } }
       ]
     }
@@ -70,7 +214,7 @@
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="#how">How it works</a>
-        <a href="#work">Our work</a>
+        <a href="#work">What we shoot</a>
         <a href="#packages">Packages</a>
         <a href="#creator">Become a creator</a>
         <a href="#faq">FAQ</a>
@@ -165,43 +309,85 @@
       </div>
     </section>
 
-    <!-- Our work -->
+    <!-- What we shoot -->
     <section class="section section--border" id="work">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Our work</span>
-          <h2>See the reels <span class="gradient-text">we deliver</span></h2>
-          <p>Real shoots, cut for the feed. Tap the speaker on any reel to hear it.</p>
+          <span class="eyebrow">What we shoot</span>
+          <h2>Every moment, <span class="gradient-text">reel-ready</span></h2>
+          <p>Tell us the occasion and we will plan the shoot. Tap any card to message us on WhatsApp.</p>
         </div>
-        <ul class="grid grid--3 work-grid">
-          <li class="work-card reveal">
-            <div class="work-video">
-              <video data-autoplay muted loop playsinline preload="none" poster="images/reel-cafe.jpg" aria-label="Café opening reel">
-                <source src="videos/cafe.mp4" type="video/mp4" />
-              </video>
-              <div class="work-meta"><strong>Café opening</strong><span>Edited on site</span></div>
-              <button type="button" class="sound-btn" data-sound aria-pressed="false" aria-label="Turn sound on: Café opening reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z" /><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /><path class="mute-x" d="m16 9 5 6M21 9l-5 6" /></svg></button>
+
+        <!-- Decorative scrolling ticker -->
+        <div class="rs-ticker reveal" aria-hidden="true">
+          <div class="rs-ticker-track">
+            <div class="rs-ticker-group">
+              <span>Weddings</span><span>Haldi &amp; Sangeet</span><span>Birthdays</span><span>Shop &amp; Cafe Launches</span><span>Brand Shoots</span><span>Movie Events</span><span>Same-Day Delivery</span>
+            </div>
+            <div class="rs-ticker-group">
+              <span>Weddings</span><span>Haldi &amp; Sangeet</span><span>Birthdays</span><span>Shop &amp; Cafe Launches</span><span>Brand Shoots</span><span>Movie Events</span><span>Same-Day Delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="rs-grid">
+          <li class="reveal">
+            <div class="rs-tile">
+              <span class="rs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z" /></svg></span>
+              <h3>Weddings</h3>
+              <p>Full-day coverage with highlight reels, so the big day is on your feed before the last dance.</p>
+              <a class="rs-link" data-wa="Hi RSHOOT, I'd like a reel for my wedding." href="https://wa.me/918367551859" target="_blank" rel="noopener noreferrer">Plan my wedding reels <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
             </div>
           </li>
-          <li class="work-card reveal">
-            <div class="work-video">
-              <video data-autoplay muted loop playsinline preload="none" poster="images/reel-sangeet.jpg" aria-label="Sangeet night reel">
-                <source src="videos/sangeet.mp4" type="video/mp4" />
-              </video>
-              <div class="work-meta"><strong>Sangeet night</strong><span>Delivered in 2 hrs</span></div>
-              <button type="button" class="sound-btn" data-sound aria-pressed="false" aria-label="Turn sound on: Sangeet night reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z" /><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /><path class="mute-x" d="m16 9 5 6M21 9l-5 6" /></svg></button>
+          <li class="reveal">
+            <div class="rs-tile">
+              <span class="rs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /></svg></span>
+              <h3>Haldi &amp; sangeet</h3>
+              <p>Colour, music and dance, cut and graded on site while the celebration is still going.</p>
+              <a class="rs-link" data-wa="Hi RSHOOT, I'd like a reel for my haldi or sangeet." href="https://wa.me/918367551859" target="_blank" rel="noopener noreferrer">Book my celebration <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
             </div>
           </li>
-          <li class="work-card reveal">
-            <div class="work-video">
-              <video data-autoplay muted loop playsinline preload="none" poster="images/reel-party.jpg" aria-label="Birthday bash reel">
-                <source src="videos/birthday.mp4" type="video/mp4" />
-              </video>
-              <div class="work-meta"><strong>Birthday bash</strong><span>Trending audio added</span></div>
-              <button type="button" class="sound-btn" data-sound aria-pressed="false" aria-label="Turn sound on: Birthday bash reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z" /><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /><path class="mute-x" d="m16 9 5 6M21 9l-5 6" /></svg></button>
+          <li class="reveal">
+            <div class="rs-tile">
+              <span class="rs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /></svg></span>
+              <h3>Birthdays &amp; parties</h3>
+              <p>Cake, candles and chaos, turned into reels you can post before the party ends.</p>
+              <a class="rs-link" data-wa="Hi RSHOOT, I'd like a reel for a birthday or party." href="https://wa.me/918367551859" target="_blank" rel="noopener noreferrer">Book my party <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="rs-tile">
+              <span class="rs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9" /><path d="M4 9v11h16V9" /><path d="M9 20v-6h6v6" /></svg></span>
+              <h3>Shop &amp; cafe launches</h3>
+              <p>Show off opening day with reels made for Instagram, shot right at your counter.</p>
+              <a class="rs-link" data-wa="Hi RSHOOT, I'd like a reel for my shop or cafe launch." href="https://wa.me/918367551859" target="_blank" rel="noopener noreferrer">Book my launch <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="rs-tile">
+              <span class="rs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.8 5.6 21.5l1.7-7.2L2 9.6 9 9z" /></svg></span>
+              <h3>Brand shoots</h3>
+              <p>Reels that show what your business is about, shot on site and ready to post.</p>
+              <a class="rs-link" data-wa="Hi RSHOOT, I'd like a reel for my brand." href="https://wa.me/918367551859" target="_blank" rel="noopener noreferrer">Talk about my brand <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </div>
+          </li>
+          <li class="reveal">
+            <div class="rs-tile">
+              <span class="rs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.2 3.1a.5.5 0 0 0 .8-.4V8.3a.5.5 0 0 0-.8-.4L16 11" /><rect x="2" y="6" width="14" height="12" rx="2" /></svg></span>
+              <h3>Movie &amp; special events</h3>
+              <p>Premieres, launches and big nights captured in vertical 9:16 for every feed.</p>
+              <a class="rs-link" data-wa="Hi RSHOOT, I'd like a reel for an event." href="https://wa.me/918367551859" target="_blank" rel="noopener noreferrer">Book my event <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
             </div>
           </li>
         </ul>
+
+        <div class="rs-more reveal">
+          <div>
+            <strong>Something else in mind?</strong>
+            <span>Message us your idea and we will tell you if we can cover it.</span>
+          </div>
+          <a class="btn btn--outline" data-wa="Hi RSHOOT, I have a different occasion in mind for a reel." href="https://wa.me/918367551859" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </div>
         <!--
           Add real client testimonials here once you have them, for example:
           <ul class="grid grid--3 quotes">
@@ -287,7 +473,7 @@
             <span class="popular-badge">Most popular</span><span class="tier tier--gold">Event</span>
             <h3>Full Event</h3>
             <p class="plan-tagline">From the first guest to the final toast, covered.</p>
-            <p class="price"><span class="price-now">₹6,999</span><s class="price-was">₹8,999</s></p>
+            <p class="price"><span class="price-now">₹7,999</span><s class="price-was">₹8,999</s></p>
             <p class="price-note">+ GST · per shoot</p>
             <ul class="checks">
               <li>Up to 6 hours of shooting</li>
@@ -308,7 +494,7 @@
             <ul class="checks checks--light">
               <li>Full-day coverage from start to finish</li>
               <li>2 creators filming at once</li>
-              <li>12+ edited reels</li>
+              <li>10 edited reels</li>
               <li>Raw footage handed over</li>
               <li>A coordinator who runs your shoot schedule</li>
             </ul>
@@ -321,7 +507,7 @@
           <div class="group-head reveal">
             <span class="eyebrow">Wedding Premium Packages</span>
             <h3>Your whole celebration, <span class="gradient-text">planned as one</span></h3>
-            <p>Cinematography, couture decor, music, gourmet dining and keepsakes curated under one roof, with RSHOOT capturing every chapter.</p>
+            <p>Cinematography, couture decor, music and keepsakes curated under one roof, with RSHOOT capturing every chapter.</p>
           </div>
           <ul class="grid grid--3 wedding-grid">
           <li class="plan wplan reveal">
@@ -337,7 +523,6 @@
               <li>Artisanal Haldi Ceremony Decor &amp; Experiential Styling</li>
               <li>Premium Sound &amp; High-Energy DJ Production</li>
               <li>Grand Wedding Stage Design &amp; Majestic Floral Artistry</li>
-              <li>Gourmet Catering &amp; Feast Curation</li>
               <li>Custom Invitation Design &amp; Premium Wedding Stationery</li>
               <li>Bespoke Handmade Wedding Collections &amp; Keepsakes</li>
             </ul>
@@ -364,7 +549,6 @@
               <li>Grand Haldi Ceremony Decor &amp; Immersive Experiential Styling</li>
               <li>Vanguard Sound, Live DJ Entertainment &amp; Custom Visuals</li>
               <li>Opulent Wedding Stage Design &amp; Majestic Royal Floral Artistry</li>
-              <li>Gourmet Royal Catering &amp; Multi-Cuisine Feast Curation</li>
               <li>Bespoke Luxury Invitations &amp; Regal Wedding Stationery</li>
               <li>Handcrafted Heritage Wedding Collections &amp; Royal Trousseau</li>
               <li>Splendid Welcome Moment Experiences &amp; Grand Guest Reception</li>
@@ -486,7 +670,7 @@
           </details>
           <details class="faq reveal">
             <summary>What are the Wedding Premium Packages?<span class="plus" aria-hidden="true"></span></summary>
-            <p>They bundle cinematic photography and videography, ceremony decor, sound and DJ, stage design, catering, stationery and handmade collections into one curated celebration. Each package is one all-inclusive total, and we confirm the final details on WhatsApp once we know your venue and date.</p>
+            <p>They bundle cinematic photography and videography, ceremony decor, sound and DJ, stage design, stationery and handmade collections into one curated celebration. Each package is one all-inclusive total, and we confirm the final details on WhatsApp once we know your venue and date.</p>
           </details>
           <details class="faq reveal">
             <summary>How does payment work?<span class="plus" aria-hidden="true"></span></summary>
